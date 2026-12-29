@@ -5,6 +5,7 @@
 Thumbs.db
 .vscode/
 .idea/
+.gemini/
 *.swp
 *.bak
 
