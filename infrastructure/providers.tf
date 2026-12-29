@@ -26,10 +26,9 @@ provider "google" {
   region  = var.gcp_region
 }
 
-# Standard Databricks Provider using your PAT
+# Uses Databricks Unified Auth (Databricks CLI OAuth locally, or GitHub OIDC in CI/CD)
 provider "databricks" {
-  host  = var.databricks_host
-  token = var.databricks_token
+  host = var.databricks_host
 }
 
 provider "github" {

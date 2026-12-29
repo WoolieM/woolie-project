@@ -56,6 +56,23 @@ resource "github_repository_environment" "env" {
   for_each    = toset(local.environments)
   repository  = local.repo_name
   environment = each.value
+
+  # Restrict test & prd deployments to explicit branch policies; keep dev open for feature branches
+  dynamic "deployment_branch_policy" {
+    for_each = contains(["test", "prd"], each.value) ? [1] : []
+    content {
+      protected_branches     = false
+      custom_branch_policies = true
+    }
+  }
+}
+
+# Enforce that only 'main' can obtain OIDC tokens / secrets for test and prd environments
+resource "github_repository_environment_deployment_policy" "main_only" {
+  for_each       = toset(["test", "prd"])
+  repository     = local.repo_name
+  environment    = github_repository_environment.env[each.key].environment
+  branch_pattern = "main"
 }
 
 
